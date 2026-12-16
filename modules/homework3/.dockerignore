@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!common/
+!common/**
+!store/
+!store/**
+!analyze/
+!analyze/**
+!gateway/
+!gateway/**
+**/__pycache__/

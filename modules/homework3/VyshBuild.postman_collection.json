@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "ВышBuild — ДЗ №3",
+    "description": "Сценарий работы с API Gateway. Перед первой отправкой выберите файл через Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "assignment_id",
+      "value": "hw-3"
+    },
+    {
+      "key": "submission_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Проверить Gateway",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "Проверка доступности точки входа."
+      }
+    },
+    {
+      "name": "Отправить работу",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/submissions",
+        "description": "Выберите локальный файл в поле file. Ответ содержит метаданные сдачи и результат проверки.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Анна Иванова",
+              "type": "text"
+            },
+            {
+              "key": "assignment_id",
+              "value": "{{assignment_id}}",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Сдача и отчёт созданы\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "if (body.submission) pm.collectionVariables.set(\"submission_id\", body.submission.submission_id);",
+              "if (body.error?.submission_id) pm.collectionVariables.set(\"submission_id\", body.error.submission_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Метаданные сдачи",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/submissions/{{submission_id}}",
+        "description": "Студент, задание, файл и время сдачи."
+      }
+    },
+    {
+      "name": "Получить отчёт",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/submissions/{{submission_id}}/report",
+        "description": "Флаг успеха и пояснение эвристики."
+      }
+    },
+    {
+      "name": "Сводка по заданию",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/assignments/{{assignment_id}}/reports",
+        "description": "Все попытки и счётчики по статусам."
+      }
+    },
+    {
+      "name": "Повторить анализ",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/submissions/{{submission_id}}/analysis",
+        "description": "Запускает анализ сохранённого файла или возвращает существующий отчёт."
+      }
+    }
+  ]
+}
