@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВышBuild</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <header><span>ФКН ВШЭ</span><h1>ВышBuild</h1></header>
+  <main>
+    <section aria-labelledby="submit-title">
+      <h2 id="submit-title">Отправить работу</h2>
+      <form id="submit-form">
+        <label>Студент <input name="student" autocomplete="name" maxlength="120" required></label>
+        <label>Задание <input name="assignment_id" placeholder="hw-3" maxlength="64" required></label>
+        <label>Файл <input type="file" name="file" required></label>
+        <button>Отправить на проверку</button>
+      </form>
+      <div id="submit-result" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="reports-title">
+      <h2 id="reports-title">Отчёты по заданию</h2>
+      <form id="reports-form">
+        <label>Задание <input name="assignment_id" placeholder="hw-3" maxlength="64" required></label>
+        <button>Показать отчёты</button>
+      </form>
+      <p id="reports-message" role="status"></p>
+      <div id="reports-result"></div>
+    </section>
+  </main>
+</body>
+</html>
